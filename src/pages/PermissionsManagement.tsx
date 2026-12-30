@@ -61,7 +61,7 @@ const uname = (u: Unit) => `${u.unit_name} (${u.unit_code})`;
 const lname = (l: Line) => `${l.line_name} (${l.line_code})`;
 // Compact, truthful summary for a unit-wide permission. A line-specific permission
 // must always display its exact line; never infer a wider range from one line ID.
-cexport const unitLineRangeLabel = (allLines: Line[], unitId: string): string | null => {
+export const unitLineRangeLabel = (allLines: Line[], unitId: string): string | null => {
   const unitLines = allLines.filter(line => line.is_active && line.unit_id === unitId)
     .sort((a, b) => natural(a.line_code, b.line_code));
   if (unitLines.length < 2) return null;
